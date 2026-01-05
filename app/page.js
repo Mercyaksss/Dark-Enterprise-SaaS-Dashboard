@@ -1,66 +1,79 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+// app/page.js - Updated Dashboard with exact bento layout
 
-export default function Home() {
+import KPICard from './components/KPICard';
+import SmallLineChart from './components/SmallLineChart';
+import ProgressBar from './components/ProgressBar';
+import BarChart from './components/BarChart';
+import GaugeChart from './components/GaugeChart';
+import DoughnutChart from './components/DoughnutChart';
+import ActivityFeed from './components/ActivityFeed';
+import './styles/dashboard.scss';
+
+export default function Dashboard() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="bento-grid">
+      {/* Total Sales - Hero */}
+      <div className="bento-card hero-card">
+        <h2>Total sales</h2>
+        <div className="primary-value">1,200K.</div>
+        <div className="growth">â†‘ 7.2%</div>
+        <div className="cta">View chart</div>
+      </div>
+
+      {/* Visitor Online */}
+      <div className="bento-card visitor-card">
+        <h3>Visitor online</h3>
+        <div className="visitor-value">182K</div>
+        <div className="chart-container">
+          <SmallLineChart />
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      {/* Market Share */}
+      <div className="bento-card market-card">
+        <h3>Market Share</h3>
+        <div className="progress-list">
+          <ProgressBar label="TikTok" percentage={40} color="#ff6b6b" />
+          <ProgressBar label="Instagram" percentage={70} color="var(--primary)" />
+          <ProgressBar label="YouTube" percentage={25} color="var(--secondary)" />
         </div>
-      </main>
+        <div className="cta">View</div>
+      </div>
+
+      {/* Revenue */}
+      <div className="bento-card revenue-card">
+        <div className="revenue-header">
+          <h3>Revenue</h3>
+          <div className="current-value">$320</div>
+        </div>
+        <div className="chart-container">
+          <BarChart />
+        </div>
+        <small>Weekly</small>
+      </div>
+
+      {/* Retention Rate */}
+      <div className="bento-card gauge-card">
+        <h3>Retention rate</h3>
+        <div className="chart-container">
+          <GaugeChart />
+        </div>
+        <small>Weekly</small>
+      </div>
+
+      {/* Top Customers */}
+      <div className="bento-card doughnut-card">
+        <h3>Top customers</h3>
+        <div className="chart-container">
+          <DoughnutChart />
+        </div>
+        <small>Weekly</small>
+      </div>
+
+      {/* Weekly Tasks */}
+      <div className="bento-card activity-card">
+        <ActivityFeed />
+      </div>
     </div>
   );
 }

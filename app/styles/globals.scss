@@ -1,0 +1,68 @@
+:root {
+  --background: #0b0d10;
+  --surface: #11141a;
+  --surface-alt: #161a22;
+  --primary: #6cf2c2;
+  --secondary: #7aa2ff;
+  --danger: #ff6b6b;
+  --text-primary: #f5f7fa;
+  --text-muted: #9aa4b2;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.app-body {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.layout-wrapper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+main.page-content {
+  padding: 1.5rem;
+  overflow-y: auto;
+  width: 100%;
+}
+
+/* Remove any fixed/absolute positioning from sidebar */
+
+.main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.app-body,
+.layout-wrapper,
+.main-container {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.page-content {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-navbar {
+  flex-shrink: 0;
+}

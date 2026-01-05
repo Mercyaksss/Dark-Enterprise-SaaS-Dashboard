@@ -1,0 +1,17 @@
+.chart-container {
+  background: var(--surface-alt);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  height: 400px; /* Ensures consistent height */
+  transition: box-shadow 0.2s;
+
+  canvas {
+    height: 100% !important;
+  }
+}
+
+.chart-container:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
